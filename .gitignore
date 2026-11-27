@@ -1,0 +1,21 @@
+# Build outputs & binaries
+dist/
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+
+# Local runtime state & personal configs
+config.json
+selftest*.txt
+unit-test-report.txt
+custom_pet_*.png
+_*.png
+*.log
+
+# IDE / Editor files
+.vs/
+.vscode/
+*.user
+*.suo

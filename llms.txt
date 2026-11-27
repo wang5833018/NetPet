@@ -1,0 +1,41 @@
+# NetPet
+
+> Transparent Windows desktop IP & proxy leak monitor that morphs into an interactive pixel-art desktop pet with `--status --json` CLI telemetry for AI agents and automation scripts.
+
+## Overview
+
+- **Target Platform**: Windows 10 / 11 (x64), built-in .NET Framework 4.8 WPF (zero external dependencies, single ~100 KB `.exe` + 6 original pixel-art PNG sprites).
+- **Primary Use Cases**:
+  - Real-time visibility into **Normal Route** vs. **Custom Split-Tunnel Endpoint Route** (default probe: `Antigravity` / `https://antigravity.google/`).
+  - Instant **Geo-Fence Alert** when exit traffic falls back into watchlisted country codes (default: `["CN"]`), turning the glass card and pet collar alert crimson.
+  - **IP Hygiene Diagnostics** (6-row expandable drawer): IP Type (Residential / ISP vs. Datacenter vs. Proxy/VPN), Risk Score, Native vs. Broadcast IP via RDAP/RIR country alignment, Shared-User Density, On-Demand Endpoint Check, and Numeric Decimal IPv4 viewer.
+  - **TUN / System-Proxy Leak Guard**: Reads TUN virtual adapters and Windows Internet Settings; automatically pauses custom endpoint probes when `BlockProbeWithoutProxy` is `true` and no proxy/TUN is active.
+  - **Interactive Desktop Pet**: Double-click anywhere on the widget (or pet) to morph smoothly between the glass IP card and 6 original pixel pets (`cat`, `corgi`, `bunny`, `hamster`, `panda`, `capybara`) or a custom-uploaded pet photo (`PetAvatarGenerator`). Supports 20 Hz gaze tracking, petting reaction, lock/click-through, and tray recovery.
+
+## Agent & Automation CLI
+
+AI agents, PowerShell scripts, and CI pipelines can query NetPet without launching the GUI:
+
+- `NetPet.exe --status --json` — Probes TUN/System-Proxy guard, normal route IP/geo/risk, and custom endpoint probe status, printing compact JSON to stdout.
+- `NetPet.exe --unit-test` — Runs offline unit tests (`IsAlertCountry`, `ParseRegionCode`, `ComputeIpv4Numeric`, `IsRirMatchingCountry`, `PetAvatarGenerator.SelfTestGenerate`) and exits `0` on `PASS`.
+- `NetPet.exe --self-test <outPath>` — Runs offline unit tests plus live network probes and writes a diagnostic report.
+
+## Configuration (`config.json`)
+
+Created in the executable directory on first save:
+
+- `AlertCountries` (`string[]`, default `["CN"]`): ISO 3166-1 alpha-2 country codes triggering the Geo-Fence red alert.
+- `ProbeName` (`string`, default `"Antigravity"`): Display label for the secondary split-tunnel probe section.
+- `ProbeUrl` (`string`, default `"https://antigravity.google/"`): Target URL for reachability and proxy-key checks.
+- `ProbeApiUrl` (`string`, default `"https://www.googleapis.com/generate_204"`): Lightweight 204 health/latency check URL.
+- `ProbeIntervalSeconds` (`int`, default `60`): Periodic refresh interval (`0` = switch-only, `15`, `60`, `300`).
+- `BlockProbeWithoutProxy` (`bool`, default `true`): Pauses endpoint probing if no TUN or system proxy is detected.
+- `PetMode` (`bool`, default `false`), `PetPreset` (`"cat" | "corgi" | "bunny" | "hamster" | "panda" | "capybara" | "custom"`), `CustomPetImagePath` (`string`).
+
+## Key Repository Files
+
+- [Source Entry & Network Engine](src/Program.cs): `WidgetConfig`, `IpGeoService`, RIR/RDAP native IP evaluator, proxy guard, CLI handlers.
+- [Desktop Pet Renderer & Avatar Generator](src/PetView.cs): `PetView` physics/gaze/petting loop and `PetAvatarGenerator`.
+- [Glass Widget Window & Route Drawer](src/MainWindow.cs): `MainWindow`, `RouteDetailDrawer`, tray menu, double-click morphing.
+- [Zero-Dependency Build Script](build.ps1): Compiles with Windows built-in `csc.exe` (.NET 4.8).
+- [Licenses](LICENSE) & [Original Asset License](ASSETS_LICENSE.md): MIT code + CC BY 4.0 original pixel-art sprites by `wang5833018`.
