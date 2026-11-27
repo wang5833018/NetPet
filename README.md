@@ -12,7 +12,13 @@
 [![Runtime: .NET 4.8 Zero-Deps](https://img.shields.io/badge/.NET%20Framework-4.8%20(Zero%20Deps)-purple.svg)](#quick-start)
 [![AI Agent Ready](https://img.shields.io/badge/CLI%20Telemetry---status%20--json-orange.svg)](#ai-agent--cli-integration)
 
-[English](README.md) · [简体中文](README_zh.md) · [`llms.txt` (For AI Agents)](llms.txt)
+[English](README.md) · [简体中文](README_zh.md) · [`llms.txt` (For AI Agents)](llms.txt) · [MCP & Agent Skill](skills/netpet-ip-guard/SKILL.md)
+
+<br/>
+
+![NetPet Interactive Morph Demo](docs/demo-morph.gif)
+
+*Double-click anywhere on the glass widget to morph between Dual-Route IP Guard and Pixel Pet.*
 
 <br/>
 
@@ -69,10 +75,18 @@ When working behind split-tunnel proxies, TUN adapters, or multi-region AI codin
 
 ## Quick Start
 
-### Option 1: Download Prebuilt Binary
+### Option 1: Install via Scoop (Recommended One-Liner)
+```powershell
+scoop bucket add netpet https://github.com/wang5833018/NetPet
+scoop install netpet/netpet
+```
+
+*(A ready-to-submit WinGet 1.6.0 portable manifest is also included under [`packaging/winget/`](packaging/winget/).)*
+
+### Option 2: Download Prebuilt Binary
 Download `NetPet-win-x64.zip` from [GitHub Releases](https://github.com/wang5833018/NetPet/releases), extract it (keeping `NetPet.exe` and the `pets\` folder together), and run `NetPet.exe`.
 
-### Option 2: Zero-Dependency Build from Source (Windows 10/11)
+### Option 3: Zero-Dependency Build from Source (Windows 10/11)
 No Visual Studio, .NET SDK download, or NuGet packages required—uses Windows' built-in `.NET Framework 4.8` compiler (`csc.exe`):
 
 ```powershell
@@ -86,9 +100,28 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ---
 
-## AI Agent & CLI Integration
+## AI Agent, MCP Server & CLI Integration
 
-NetPet exposes headless CLI flags suitable for CI checks, scripts, and AI agents (see [`llms.txt`](llms.txt)):
+NetPet is designed to be natively discoverable and callable by Coding Agents (Claude Code, Cursor, Antigravity, Codex):
+
+- **Agent Skill**: Copy [`skills/netpet-ip-guard/SKILL.md`](skills/netpet-ip-guard/SKILL.md) into your agent skills directory.
+- **Zero-Dependency Stdio MCP Server**: Connect [`skills/netpet-ip-guard/mcp_server.py`](skills/netpet-ip-guard/mcp_server.py) to expose tool `netpet_check_status`:
+
+```json
+{
+  "mcpServers": {
+    "netpet-ip-guard": {
+      "command": "python",
+      "args": ["C:/path/to/NetPet/skills/netpet-ip-guard/mcp_server.py"],
+      "env": {
+        "NETPET_EXE": "C:/path/to/NetPet/dist/NetPet.exe"
+      }
+    }
+  }
+}
+```
+
+Or run the headless CLI directly from scripts or CI pipelines (see [`llms.txt`](llms.txt)):
 
 ```powershell
 # Print structured JSON status snapshot for scripts or AI agents
@@ -152,3 +185,11 @@ Yes! All 6 pixel-art pet sprites (`Cat`, `Corgi`, `Bunny`, `Hamster`, `Panda`, `
 ## Disclaimer
 
 NetPet is a **local network observability, IP geolocation, and desktop companion utility** provided strictly for network diagnostics and system administration. It does not include proxy circumvention software, VPN protocols, or credential automation. Users are solely responsible for ensuring their network configuration complies with local laws and third-party terms of service.
+
+---
+
+<div align="center">
+
+If **NetPet** saved your account from an unexpected IP leak or brightened up your desktop, please consider giving it a **⭐ Star**!
+
+</div>

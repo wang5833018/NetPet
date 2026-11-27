@@ -11,7 +11,13 @@
 [![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%2F11-blue.svg)](#快速开始)
 [![Runtime: .NET 4.8 Zero-Deps](https://img.shields.io/badge/.NET%20Framework-4.8%20%E9%9B%B6%E4%BE%9D%E8%B5%96-purple.svg)](#快速开始)
 
-[English](README.md) · [简体中文](README_zh.md) · [`llms.txt` (AI Agent 索引)](llms.txt)
+[English](README.md) · [简体中文](README_zh.md) · [`llms.txt` (AI Agent 索引)](llms.txt) · [MCP & Agent Skill](skills/netpet-ip-guard/SKILL.md)
+
+<br/>
+
+![NetPet Interactive Morph Demo](docs/demo-morph.gif)
+
+*双击玻璃监控卡片任意位置，瞬间切换为像素桌面小宠物；触犯地理围栏立即变红预警。*
 
 <br/>
 
@@ -46,10 +52,18 @@
 
 ## 快速开始
 
-### 方式一：下载预编译 Release
+### 方式一：Scoop 一行命令安装（推荐）
+```powershell
+scoop bucket add netpet https://github.com/wang5833018/NetPet
+scoop install netpet/netpet
+```
+
+*（仓库内 [`packaging/winget/`](packaging/winget/) 同时附带标准的 WinGet 1.6.0 清单，可直接提 PR 收录至微软官方源。）*
+
+### 方式二：下载预编译 Release
 前往 [GitHub Releases](https://github.com/wang5833018/NetPet/releases) 下载 `NetPet-win-x64.zip`，解压后保持 `NetPet.exe` 与同级 `pets\` 文件夹在同一目录，双击 `NetPet.exe` 即可运行。
 
-### 方式二：零依赖本地源码编译
+### 方式三：零依赖本地源码编译
 无需安装 Visual Studio 或下载额外 SDK，直接调用 Windows 系统自带的 `.NET Framework 4.8` 编译器编译：
 
 ```powershell
@@ -60,6 +74,12 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 # 启动桌面小组件
 .\dist\NetPet.exe
 ```
+
+---
+
+## AI Agent 与 MCP 接入
+
+可通过仓库内置的 [`skills/netpet-ip-guard/SKILL.md`](skills/netpet-ip-guard/SKILL.md) 与零依赖 Python stdio MCP 服务 [`skills/netpet-ip-guard/mcp_server.py`](skills/netpet-ip-guard/mcp_server.py)，直接为 Antigravity / Cursor / Claude Code 提供 `netpet_check_status` 工具，在执行敏感请求前自动核验 TUN/代理防漏与地理围栏状态。
 
 ---
 

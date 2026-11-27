@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: wang5833018.NetPet
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: wang5833018
+PublisherUrl: https://github.com/wang5833018
+PublisherSupportUrl: https://github.com/wang5833018/NetPet/issues
+PackageName: NetPet
+PackageUrl: https://github.com/wang5833018/NetPet
+License: MIT
+LicenseUrl: https://github.com/wang5833018/NetPet/blob/main/LICENSE
+Copyright: Copyright (c) 2026 wang5833018
+ShortDescription: Transparent Windows desktop IP leak monitor & interactive pixel desktop pet.
+Description: NetPet monitors your dual-route public exit IP, custom split-tunnel endpoint probe, geo-fence alerts, and native residential IP purity via RDAP/RIR, and double-click morphs into an interactive pixel-art desktop pet.
+Moniker: netpet
+Tags:
+  - ip-monitor
+  - desktop-pet
+  - proxy
+  - network
+  - wpf
+  - windows-widget
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

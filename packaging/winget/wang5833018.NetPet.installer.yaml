@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: wang5833018.NetPet
+PackageVersion: 1.0.0
+InstallerLocale: en-US
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: NetPet.exe
+    PortableCommandAlias: netpet
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/wang5833018/NetPet/releases/download/v1.0.0/NetPet-win-x64.zip
+    InstallerSha256: 0B05AB6F9E1CC4150963EACD6A8E536CE8031E5DC5330876FBF7171EC3931669
+ManifestType: installer
+ManifestVersion: 1.6.0

@@ -12,11 +12,20 @@
   - **TUN / System-Proxy Leak Guard**: Reads TUN virtual adapters and Windows Internet Settings; automatically pauses custom endpoint probes when `BlockProbeWithoutProxy` is `true` and no proxy/TUN is active.
   - **Interactive Desktop Pet**: Double-click anywhere on the widget (or pet) to morph smoothly between the glass IP card and 6 original pixel pets (`cat`, `corgi`, `bunny`, `hamster`, `panda`, `capybara`) or a custom-uploaded pet photo (`PetAvatarGenerator`). Supports 20 Hz gaze tracking, petting reaction, lock/click-through, and tray recovery.
 
+## Installation
+
+- **Scoop**: `scoop bucket add netpet https://github.com/wang5833018/NetPet && scoop install netpet/netpet` (manifest in `bucket/netpet.json`)
+- **WinGet Manifests**: `packaging/winget/` (`wang5833018.NetPet`)
+- **Portable Binary**: GitHub Releases `NetPet-win-x64.zip`
+- **Build from Source**: `powershell -ExecutionPolicy Bypass -File .\build.ps1` (.NET Framework 4.8 `csc.exe`, zero external dependencies)
+
 ## Agent & Automation CLI
 
-AI agents, PowerShell scripts, and CI pipelines can query NetPet without launching the GUI:
+AI agents, PowerShell scripts, and CI pipelines can query NetPet without launching the GUI, or mount the bundled zero-dependency MCP server:
 
-- `NetPet.exe --status --json` — Probes TUN/System-Proxy guard, normal route IP/geo/risk, and custom endpoint probe status, printing compact JSON to stdout.
+- `skills/netpet-ip-guard/SKILL.md` — Agent Skill workflow for checking network posture before region-sensitive tasks.
+- `skills/netpet-ip-guard/mcp_server.py` — Zero-dependency Python stdio MCP server exposing tool `netpet_check_status`.
+- `NetPet.exe --status --json` — Probes TUN/System-Proxy guard, normal route IP/geo/risk, and custom endpoint probe status, printing ASCII-safe JSON to stdout.
 - `NetPet.exe --unit-test` — Runs offline unit tests (`IsAlertCountry`, `ParseRegionCode`, `ComputeIpv4Numeric`, `IsRirMatchingCountry`, `PetAvatarGenerator.SelfTestGenerate`) and exits `0` on `PASS`.
 - `NetPet.exe --self-test <outPath>` — Runs offline unit tests plus live network probes and writes a diagnostic report.
 

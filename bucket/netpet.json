@@ -1,0 +1,23 @@
+{
+    "version": "1.0.0",
+    "description": "Transparent Windows desktop IP leak guard, configurable geo-fence monitor, and interactive pixel desktop pet.",
+    "homepage": "https://github.com/wang5833018/NetPet",
+    "license": "MIT",
+    "url": "https://github.com/wang5833018/NetPet/releases/download/v1.0.0/NetPet-win-x64.zip",
+    "hash": "0b05ab6f9e1cc4150963eacd6a8e536ce8031e5dc5330876fbf7171ec3931669",
+    "bin": "NetPet.exe",
+    "shortcuts": [
+        [
+            "NetPet.exe",
+            "NetPet"
+        ]
+    ],
+    "persist": "config.json",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/wang5833018/NetPet/releases/download/v$version/NetPet-win-x64.zip",
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
